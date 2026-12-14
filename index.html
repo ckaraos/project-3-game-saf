@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Escape the Darkness is een survival-horrorgame waarin je voorwerpen verzamelt, puzzels oplost en probeert te ontsnappen."
+    >
+
+    <title>Escape the Darkness</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main>
+
+        <!-- Hoofdmenu -->
+        <section id="menu" class="panel" aria-labelledby="menuTitle">
+            <p class="eyebrow">
+                <i class="signal" aria-hidden="true"></i>
+                SURVIVAL HORROR / 01
+            </p>
+
+            <h1 id="menuTitle">
+                ESCAPE<span>THE DARKNESS</span>
+            </h1>
+
+            <div class="menu-rule" aria-hidden="true"></div>
+
+            <p>
+                Je wordt wakker in een verlaten gebouw.
+                Vind de sleutel, ontcijfer de aanwijzingen
+                en ontsnap voordat het donker je inhaalt.
+            </p>
+
+            <button id="start" type="button">
+                Start spel
+                <span aria-hidden="true">→</span>
+            </button>
+
+            <button id="help" type="button">
+                Speluitleg
+            </button>
+
+            <button id="settings" type="button">
+                Instellingen
+            </button>
+
+            <!-- Toont de beste opgeslagen speeltijd -->
+            <p id="best"></p>
+        </section>
+
+
+        <!-- Instellingen -->
+        <section
+            id="settingsPanel"
+            class="panel"
+            aria-labelledby="settingsTitle"
+            hidden
+        >
+            <h2 id="settingsTitle">Instellingen</h2>
+
+            <label for="sound">
+                <input id="sound" type="checkbox">
+                Geluid en sfeer
+            </label>
+
+            <button id="settingsBack" type="button">
+                Terug
+            </button>
+        </section>
+
+
+        <!-- Speluitleg -->
+        <section
+            id="instructions"
+            class="panel"
+            aria-labelledby="instructionsTitle"
+            hidden
+        >
+            <h2 id="instructionsTitle">Speluitleg</h2>
+
+            <p>
+                Gebruik de WASD-toetsen of pijltjestoetsen om te bewegen.
+            </p>
+
+            <p>
+                Druk op E om voorwerpen op te pakken of deuren te gebruiken.
+                Druk op F om de zaklamp aan of uit te zetten.
+                Druk op Esc om de game te pauzeren.
+            </p>
+
+            <p>
+                Verzamel de sleutel in kamer 1, lees de aanwijzing
+                in kamer 2 en voer de viercijferige code in kamer 3 in.
+            </p>
+
+            <p>
+                Ontwijk de vijand en let op de batterij van je zaklamp.
+                Je hebt drie levens om te ontsnappen.
+            </p>
+
+            <button id="back" type="button">
+                Terug
+            </button>
+        </section>
+
+
+        <!-- Actieve gamewereld -->
+        <section id="play" aria-label="Spelscherm" hidden>
+
+            <!-- Statusinformatie van de speler -->
+            <div class="status">
+
+                <!-- Levens -->
+                <div>
+                    <small>LEVENS</small>
+
+                    <strong id="healthBar">
+                        ♥♥♥
+                    </strong>
+                </div>
+
+                <!-- Batterij van de zaklamp -->
+                <div>
+                    <small id="batteryLabel">ZAKLAMP</small>
+
+                    <progress
+                        id="batteryBar"
+                        max="100"
+                        value="100"
+                        aria-labelledby="batteryLabel"
+                    ></progress>
+                </div>
+
+                <!-- Inventaris -->
+                <div>
+                    <small>INVENTARIS</small>
+
+                    <strong id="inventoryText">
+                        Nog geen voorwerpen
+                    </strong>
+                </div>
+
+            </div>
+
+            <!-- Algemene spelinformatie -->
+            <div id="hud"></div>
+
+            <!-- Canvas voor de grafische weergave -->
+            <canvas
+                id="world"
+                width="800"
+                height="480"
+                aria-label="Gamewereld van Escape the Darkness"
+            >
+                Je browser ondersteunt geen HTML5 Canvas.
+            </canvas>
+
+            <!-- Meldingen en aanwijzingen -->
+            <p id="message" aria-live="polite"></p>
+
+
+            <!-- Mobiele bediening -->
+            <div id="touch">
+
+                <!-- Richtingsknoppen -->
+                <div class="pad">
+
+                    <button
+                        type="button"
+                        data-key="w"
+                        aria-label="Omhoog"
+                    >
+                        ↑
+                    </button>
+
+                    <div>
+                        <button
+                            type="button"
+                            data-key="a"
+                            aria-label="Links"
+                        >
+                            ←
+                        </button>
+
+                        <button
+                            type="button"
+                            data-key="s"
+                            aria-label="Omlaag"
+                        >
+                            ↓
+                        </button>
+
+                        <button
+                            type="button"
+                            data-key="d"
+                            aria-label="Rechts"
+                        >
+                            →
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Interactie met voorwerpen en deuren -->
+                <button id="interact" type="button">
+                    Gebruik (E)
+                </button>
+
+            </div>
+
+            <!-- Algemene spelbediening -->
+            <button id="pause" type="button">
+                Pauze
+            </button>
+
+            <button id="light" type="button">
+                Zaklamp (F)
+            </button>
+
+        </section>
+
+
+        <!-- Pauze-, puzzel-, winst- en verliesscherm -->
+        <section
+            id="overlay"
+            class="panel"
+            aria-labelledby="overlayTitle"
+            hidden
+        >
+            <h2 id="overlayTitle"></h2>
+
+            <p id="overlayText"></p>
+
+
+            <!-- Formulier voor de uitgangscode -->
+            <form id="codeForm" hidden>
+
+                <label for="code">
+                    Viercijferige code
+
+                    <input
+                        id="code"
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="4"
+                        autocomplete="off"
+                    >
+                </label>
+
+                <button type="submit">
+                    Controleer
+                </button>
+
+                <!-- Feedback bij een juiste of onjuiste code -->
+                <p id="feedback" aria-live="polite"></p>
+
+            </form>
+
+
+            <!-- Instellingen vanuit het pauzemenu -->
+            <button id="pauseSettings" type="button">
+                Instellingen
+            </button>
+
+            <!-- Geeft een aanwijzing voor de puzzel -->
+            <button id="hint" type="button">
+                Hint
+            </button>
+
+            <!-- Hervat de game -->
+            <button id="resume" type="button">
+                Verder spelen
+            </button>
+
+            <!-- Start een nieuwe game -->
+            <button id="restart" type="button">
+                Opnieuw
+            </button>
+
+            <!-- Keert terug naar het hoofdmenu -->
+            <button id="home" type="button">
+                Hoofdmenu
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- Laadt de hoofdmodule van de game -->
+    <script type="module" src="js/game.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,459 @@
+
+/* =========================================
+   Escape the Darkness
+   Algemene vormgeving
+   ========================================= */
+
+/* Algemene kleuren */
+:root {
+    --color-background: #090d10;
+    --color-text: #e6e4dc;
+    --color-primary: #c3a36a;
+    --color-primary-light: #e2c58d;
+    --color-secondary: #bfa16b;
+    --color-border: #39474a;
+    --color-muted: #a8b5ae;
+    --color-danger: #f18a86;
+    --color-white: #ffffff;
+}
+
+/* Algemene instellingen */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-background);
+    color: var(--color-text);
+    font: 16px system-ui, sans-serif;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 28px;
+}
+
+/* Verbergt inactieve spelschermen */
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   Titels en teksten
+   ========================================= */
+
+h1 {
+    margin: 20px 0;
+    font-size: clamp(38px, 7vw, 72px);
+    line-height: 1;
+}
+
+h2 {
+    font-size: 32px;
+}
+
+.eyebrow {
+    color: var(--color-primary);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   Algemene spelschermen
+   ========================================= */
+
+.panel {
+    min-height: 300px;
+    margin-top: 24px;
+    padding: 42px;
+    background: linear-gradient(135deg, #182226, #0d1316);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 20px 70px #0008;
+}
+
+
+/* =========================================
+   Knoppen en invoervelden
+   ========================================= */
+
+button {
+    min-height: 44px;
+    margin: 6px;
+    padding: 12px 20px;
+    background: var(--color-primary);
+    color: #151817;
+    border: none;
+    border-radius: 2px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+
+button:hover,
+button:focus-visible {
+    background: #e8c98e;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+label {
+    display: block;
+    margin: 16px 0;
+}
+
+input {
+    max-width: 100%;
+    padding: 10px;
+}
+
+
+/* =========================================
+   Hoofdmenu
+   ========================================= */
+
+#menu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+
+    min-height: 570px;
+    padding: clamp(24px, 6vw, 65px);
+
+    background:
+        linear-gradient(
+            90deg,
+            #080c10 0%,
+            #080c10ef 32%,
+            #080c1055 76%
+        ),
+        url('../assets/corridor.svg') center / cover;
+
+    border: 1px solid #3b4548;
+    border-radius: 4px;
+    box-shadow: 0 30px 90px #0009;
+}
+
+/* Grote titel van het hoofdmenu */
+#menu h1 {
+    margin: 16px 0;
+    color: #e9e7df;
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(54px, 9vw, 108px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 20px #000;
+}
+
+/* Tweede gedeelte van de titel */
+#menu h1 span {
+    display: block;
+    margin-top: 12px;
+    color: #c5a36d;
+    font-size: 0.48em;
+    letter-spacing: 4px;
+}
+
+/* Beschrijving van het spel */
+#menu p:not(.eyebrow) {
+    max-width: 390px;
+    color: #c1c8c4;
+    line-height: 1.6;
+}
+
+/* Decoratieve lijn onder de titel */
+.menu-rule {
+    width: 64px;
+    height: 2px;
+    margin: 12px 0;
+    background: #a34740;
+}
+
+/* Oplichtend rood puntje */
+.signal {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    background: #d66b58;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #d66b58;
+}
+
+/* Knoppen in het hoofdmenu */
+#menu button {
+    width: min(100%, 290px);
+    margin: 4px 0;
+    padding: 14px 18px;
+    background: #172024e8;
+    color: #e2d9c5;
+    border: 1px solid #52605a;
+    text-align: left;
+    letter-spacing: 0.6px;
+}
+
+/* Primaire startknop */
+#menu #start {
+    background: var(--color-primary);
+    color: #101619;
+    border-color: var(--color-primary);
+}
+
+#menu button:hover,
+#menu button:focus-visible,
+#menu #start:hover,
+#menu #start:focus-visible {
+    background: var(--color-primary-light);
+    color: #101619;
+}
+
+/* Pijltje in de startknop */
+#start span {
+    float: right;
+}
+
+/* Verbergt de beste tijd wanneer deze nog niet bestaat */
+#best:empty {
+    display: none;
+}
+
+
+/* =========================================
+   Gamewereld
+   ========================================= */
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #555;
+}
+
+/* Canvas waarin de game wordt getekend */
+#world {
+    border-color: #52605b;
+    border-radius: 5px;
+    box-shadow: 0 8px 30px #0008;
+}
+
+
+/* =========================================
+   Spelinformatie (HUD)
+   ========================================= */
+
+/* Toont informatie over de huidige spelstatus */
+#hud {
+    padding: 15px 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+}
+
+/* Indeling van levens, batterij en inventory */
+.status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+/* Afzonderlijke statusvakken */
+.status > div {
+    min-width: 0;
+    padding: 12px;
+    background: #111b20;
+    border: 1px solid #354346;
+    border-top: 2px solid #a48b60;
+    border-radius: 6px;
+}
+
+/* Titels boven de statusinformatie */
+.status small {
+    display: block;
+    margin-bottom: 8px;
+    color: #aab8b0;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* Waarden van de statusinformatie */
+.status strong {
+    display: block;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Levens van de speler */
+#healthBar {
+    color: var(--color-danger);
+    font-size: 22px;
+    letter-spacing: 6px;
+}
+
+/* Batterijbalk van de zaklamp */
+progress {
+    width: 100%;
+    height: 12px;
+    accent-color: var(--color-primary);
+}
+
+/* Meldingen en aanwijzingen tijdens het spelen */
+#message {
+    min-height: 48px;
+    padding: 8px 12px;
+    background: #141d20;
+    color: #cdd5d0;
+    border-left: 2px solid var(--color-secondary);
+}
+
+
+/* =========================================
+   Puzzels en extra spelschermen
+   ========================================= */
+
+/* Invoerveld voor de uitgangscode */
+#code {
+    width: 180px;
+    background: #0b1114;
+    color: #e7d8b6;
+    border: 1px solid #63716c;
+    font-size: 22px;
+    letter-spacing: 8px;
+}
+
+/* Scherm voor onder andere puzzels en pauzes */
+#overlay {
+    max-width: 620px;
+    margin: 40px auto;
+}
+
+
+/* =========================================
+   Mobiele bediening
+   ========================================= */
+
+#touch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#touch button {
+    touch-action: manipulation;
+}
+
+/* Richtingsknoppen voor mobiele apparaten */
+.pad {
+    text-align: center;
+    touch-action: none;
+}
+
+.pad button {
+    min-width: 48px;
+    margin: 2px;
+    padding: 8px;
+}
+
+#touch .pad button {
+    touch-action: none;
+}
+
+
+/* =========================================
+   Responsieve vormgeving
+   ========================================= */
+
+/* Verbergt richtingsknoppen op grotere schermen met een muis */
+@media (pointer: fine) and (min-width: 700px) {
+    .pad {
+        display: none;
+    }
+}
+
+/* Vormgeving voor tablets en mobiele apparaten */
+@media (max-width: 600px) {
+    main {
+        padding: 12px;
+    }
+
+    .panel {
+        margin-top: 14px;
+        padding: 22px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    button {
+        padding: 10px 13px;
+    }
+
+    #menu {
+        min-height: 520px;
+        padding: 25px 20px;
+        background-position: 65% center;
+    }
+
+    #menu h1 {
+        letter-spacing: 0;
+    }
+
+    #menu h1 span {
+        letter-spacing: 2px;
+    }
+
+    #hud {
+        font-size: 12px;
+    }
+
+    #message {
+        min-height: 48px;
+        font-size: 14px;
+    }
+}
+
+/* Vormgeving voor kleine mobiele schermen */
+@media (max-width: 480px) {
+    .status {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .status > div {
+        padding: 8px;
+    }
+
+    .status > div:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Vermindert animaties wanneer de gebruiker dit heeft ingesteld */
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+
+    button:active {
+        transform: none;
+    }
+}
