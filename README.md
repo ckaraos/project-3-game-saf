@@ -1,4 +1,4 @@
-# Escape the Darkness — Sprint 4
+# Escape the Darkness 
 2D singleplayer horror-escape-game voor Aventus. Team: Safa en Christos. Ontsnap uit drie kamers door een sleutel en aanwijzing te vinden, de vijand te ontwijken en de uitgangscode in te voeren.
 
 ## Installatie
